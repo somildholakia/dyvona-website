@@ -13,8 +13,8 @@ We confirm requirements, deliverables, dependencies, pricing, and timeline befor
 
 ## Selected projects
 
-- [Orbital PDF Studio](https://orbital-pdf-studio.vercel.app/) — browser-based PDF workflows.
-- [Orbital Document Studio](https://orbital-document-studio.vercel.app/) — local-first document editing and export.
+- [WanderSite](https://practice-project-p5ge.onrender.com/listings) — travel discovery, saved stays and shared itinerary planning.
+- [Manhwa Flow](https://mahnwa-flow.onrender.com/) — illustrated storytelling and animated video production.
 - [CodeMeet](https://codemeet.dyvona.in/) — collaborative coding and video meetings.
 
 These are product projects, not customer testimonials or claims of client results.
