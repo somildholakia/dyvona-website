@@ -1,0 +1,8 @@
+[
+  {"name":"Northline","sector":"Corporate website","description":"Explore an operations advisory firm’s services, open sample case studies and put together a project brief.","url":"https://dyvona-corporate-demo.vercel.app/","image":"/projects/corporate.jpg"},
+  {"name":"Haven & Key","sector":"Real estate","description":"Browse homes, narrow listings with filters, save favourites and try a viewing enquiry.","url":"https://dyvona-haven-key.vercel.app/","image":"/projects/real-estate.jpg"},
+  {"name":"Saffron & Ember","sector":"Restaurant","description":"Explore a Mumbai restaurant’s menu and try its sample table reservation flow.","url":"https://dyvona-restaurant-demo.vercel.app/","image":"/projects/restaurant.jpg"},
+  {"name":"Meridian Health Studio","sector":"Healthcare","description":"Find a clinician by speciality and walk through a fictional, no-data appointment request.","url":"https://dyvona-meridian-health.vercel.app/","image":"/projects/healthcare.jpg"},
+  {"name":"Relay CRM","sector":"CRM software","description":"Track deals, edit stages, search contacts and see how pipeline totals change as you work.","url":"https://dyvona-northline-crm.vercel.app/","image":"/projects/crm.jpg"},
+  {"name":"Fieldnote Academy","sector":"Education LMS","description":"Browse a course catalogue, open lessons, try knowledge checks and track saved progress.","url":"https://dyvona-lms-demo.vercel.app/","image":"/projects/lms.jpg"}
+]

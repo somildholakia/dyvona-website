@@ -11,7 +11,11 @@ Dyvona is an independent software studio focused on designing and building usefu
 
 We confirm requirements, deliverables, dependencies, pricing, and timeline before development begins. Listed website prices are indicative starting prices; final quotes depend on scope and complexity. Hosting, domains, paid APIs, and ongoing support are agreed separately.
 
-## Selected projects
+## Interactive industry demos
+
+The live demo catalog is maintained in `src/demos.json`. It includes corporate, real estate, restaurant, healthcare, CRM, and education examples. These are fictional or independent projects, not customer case studies. Add only verified public URLs and authentic browser captures, optimized as JPGs in `public/projects/`.
+
+## Studio products
 
 - [WanderSite](https://practice-project-p5ge.onrender.com/listings) — travel discovery, saved stays and shared itinerary planning.
 - [Manhwa Flow](https://mahnwa-flow.onrender.com/) — illustrated storytelling and animated video production.
@@ -26,13 +30,14 @@ Responsive React/Vite landing site for [dyvona.in](https://dyvona.in/).
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 ## Production build
 
 ```bash
+npm test
 npm run build
 npm run preview
 ```
