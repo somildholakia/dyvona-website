@@ -9,7 +9,7 @@ const filters = ['All work', 'Industry demos', 'Studio products'];
 const products = [
   {name:'CodeMeet', sector:'Collaboration software', description:'A workspace for video meetings, screen sharing, live coding and chat.', url:'https://codemeet.dyvona.in/', image:'/projects/codemeet.jpg'},
   {name:'WanderSite', sector:'Travel discovery', description:'Browse stays, save places and plan shared travel itineraries.', url:'https://practice-project-p5ge.onrender.com/listings', image:'/projects/wandersite.jpg'},
-  {name:'Manhwa Flow', sector:'Creative software', description:'A browser-based studio for illustrated stories, scene timelines and animated video.', url:'https://mahnwa-flow.onrender.com/', image:'/projects/manhwa-flow.jpg'}
+  {name:'Mahnwa Flow', sector:'Creative software', description:'A browser-based studio for illustrated stories, scene timelines and animated video.', url:'https://mahnwa-flow.onrender.com/', image:'/projects/manhwa-flow.jpg'}
 ];
 const services = [
   { name:'Launch website', icon:Globe2, price:'₹9,999', text:'A focused landing page for a new business, product or idea.', features:['Responsive design','Clear enquiry path','Basic technical SEO'] },

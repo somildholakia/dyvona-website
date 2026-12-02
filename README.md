@@ -13,7 +13,7 @@ We confirm requirements, deliverables, dependencies, pricing, and timeline befor
 
 ## Interactive industry demos
 
-The live demo catalog is maintained in `src/demos.json`. It includes corporate, real estate, restaurant, healthcare, CRM, and education examples. These are fictional or independent projects, not customer case studies. Add only verified public URLs and authentic browser captures, optimized as JPGs in `public/projects/`.
+The live demo catalog is maintained in `src/demos.json`. It includes corporate, real estate, restaurant, healthcare, CRM, education, and ecommerce examples. These are fictional or independent projects, not customer case studies. Add only verified public URLs and authentic browser captures, optimized as JPGs in `public/projects/`.
 
 ## Studio products
 
