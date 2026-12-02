@@ -43,7 +43,7 @@ function App(){
  const terms=search.trim().toLowerCase().split(/\s+/).filter(Boolean);
  const visible = projects.filter(x=>{const group=filter==='All work'||filter==='3D experiences'&&Boolean(x.featureOrder)||filter==='Industry demos'&&x.demo||filter==='Studio products'&&!x.demo;const record=(x.name+' '+x.sector+' '+x.description+(x.featureOrder?' 3D interactive':'')).toLowerCase();return group&&terms.every(term=>record.includes(term));});
  const clearSearch=()=>{setSearch('');searchInput.current?.focus();};
- const showcase=[products[0],demos.find(x=>x.sector==='Real estate') ?? products[1]];
+ const featuredDemo=products[0];
  return <>
   <a className="skip" href="#main">Skip to content</a>
   <header className="header" onKeyDown={event=>{if(event.key==='Escape'&&menu){setMenu(false);menuButton.current?.focus();}}}><div className="container header-row">
@@ -58,10 +58,9 @@ function App(){
       <p>Dyvona is an independent studio for websites, web apps and MVPs. See how the work behaves before we talk about your project.</p>
       <div className="actions"><a className="button" href="#work">Explore the demos <ArrowDown size={17}/></a><a className="button outline" href="#contact">Tell us what you need <ArrowUpRight size={17}/></a></div>
     </div>
-    <div className="hero-stage" aria-label="Featured public demos">
-      <div className="stage-top"><span><i/> Live studio demos</span><span>{projects.length} to explore</span></div>
-      <a className="hero-shot" href={showcase[0].url} target="_blank" rel="noreferrer" aria-label={'Open '+showcase[0].name+' demo'}><div className="browser-bar"><span>{showcase[0].name}</span><ArrowUpRight size={15} aria-hidden="true"/></div><img src={showcase[0].image} alt="" width="1440" height="900" fetchPriority="high"/></a>
-      <div className="stage-foot"><p>Actual browser screenshot</p><a href={showcase[1].url} target="_blank" rel="noreferrer">{showcase[1].name} <ArrowUpRight size={13} aria-hidden="true"/></a></div>
+    <div className="hero-stage" aria-label="Featured demo">
+      <div className="stage-top"><span><i/> Featured demo</span><a href="#work">Browse all {projects.length}</a></div>
+      <a className="hero-shot" href={featuredDemo.url} target="_blank" rel="noreferrer" aria-label={'Open '+featuredDemo.name+' demo'}><div className="browser-bar"><span>Open {featuredDemo.name}</span><ArrowUpRight size={15} aria-hidden="true"/></div><img src={featuredDemo.image} alt="" width="1440" height="900" fetchPriority="high"/></a>
     </div>
    </div></section>
    <section className="work" id="work"><div className="container">
