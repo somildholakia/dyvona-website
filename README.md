@@ -13,7 +13,7 @@ We confirm requirements, deliverables, dependencies, pricing, and timeline befor
 
 ## Interactive industry demos
 
-The live demo catalog is maintained in `src/demos.json`. It includes corporate, real estate, restaurant, healthcare, CRM, education, and ecommerce examples. These are fictional or independent projects, not customer case studies. Add only verified public URLs and authentic browser captures, optimized as JPGs in `public/projects/`.
+The live demo catalog is maintained in `src/demos.json`. It includes corporate, real estate, restaurant, healthcare, CRM, education, ecommerce, and event-booking examples. These are fictional or independent projects, not customer case studies. Add only verified public URLs and authentic browser captures, optimized as JPGs in `public/projects/`.
 
 ## Studio products
 
@@ -43,6 +43,10 @@ npm run preview
 ```
 
 Deploy to Vercel with build command `npm run build` and output directory `dist`. The custom domain is configured through Vercel and the registrar's DNS settings.
+
+## Pricing
+
+`src/pricing.mjs` is the source for INR starting estimates and the dated ECB conversion snapshot. Each of the three services has Essential, Expanded, and Advanced options. Conversion is for comparison only and does not replace a written quote.
 
 ## SEO
 

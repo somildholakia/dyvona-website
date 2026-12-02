@@ -2,50 +2,57 @@
   {
     "name": "Northline",
     "sector": "Corporate website",
-    "description": "Explore an operations advisory firm’s services, open sample case studies and put together a project brief.",
+    "description": "An operations consultancy site built around the buyer’s decision. Find examples by industry, compare engagement formats, and scope a brief you can save or export.",
     "url": "https://dyvona-corporate-demo.vercel.app/",
     "image": "/projects/corporate.jpg"
   },
   {
     "name": "Haven & Key",
     "sector": "Real estate",
-    "description": "Browse homes, narrow listings with filters, save favourites and try a viewing enquiry.",
+    "description": "A buyer’s property shortlist in one place. Filter by budget or bedrooms, compare homes, estimate payments, save a search and plan a sample viewing.",
     "url": "https://dyvona-haven-key.vercel.app/",
     "image": "/projects/real-estate.jpg"
   },
   {
     "name": "Saffron & Ember",
     "sector": "Restaurant",
-    "description": "Explore a Mumbai restaurant’s menu and try its sample table reservation flow.",
+    "description": "A restaurant website that helps diners plan the visit. Search the menu, narrow dishes by preferences, estimate a set menu and manage a sample reservation.",
     "url": "https://dyvona-restaurant-demo.vercel.app/",
     "image": "/projects/restaurant.jpg"
   },
   {
     "name": "Meridian Health Studio",
     "sector": "Healthcare",
-    "description": "Find a clinician by speciality and walk through a fictional, no-data appointment request.",
+    "description": "A fictional clinic visit planner. Explore service guides, compare clinicians, find a sample appointment and download a calendar reminder without sharing patient information.",
     "url": "https://dyvona-meridian-health.vercel.app/",
     "image": "/projects/healthcare.jpg"
   },
   {
     "name": "Relay CRM",
     "sector": "CRM software",
-    "description": "Track deals, edit stages, search contacts and see how pipeline totals change as you work.",
+    "description": "A sales workspace for teams managing deals and follow-ups. Organise the pipeline, save filtered views, assign work, manage tasks and review a forecast.",
     "url": "https://dyvona-northline-crm.vercel.app/",
     "image": "/projects/crm.jpg"
   },
   {
     "name": "Fieldnote Academy",
     "sector": "Education LMS",
-    "description": "Browse a course catalogue, open lessons, try knowledge checks and track saved progress.",
+    "description": "A self-paced course workspace. Save and enrol in courses, pin or annotate lessons, take quizzes, plan study time and track weekly progress.",
     "url": "https://dyvona-lms-demo.vercel.app/",
     "image": "/projects/lms.jpg"
   },
   {
     "name": "FORMA Living",
     "sector": "Ecommerce",
-    "description": "Shop a homewares collection, build a wishlist and try a cart and checkout without placing a real order.",
+    "description": "A homewares store with a full shopping preview. Compare products, save or restore a bag, see pickup and delivery estimates, then download a sample receipt.",
     "url": "https://dyvona-commerce-demo.vercel.app/",
     "image": "/projects/ecommerce.jpg"
+  },
+  {
+    "name": "Night/Shift",
+    "sector": "Event & ticket booking",
+    "description": "A ticketing site for discovering local events. Filter and shortlist shows, pick a ticket tier, then save or download a sample ticket after simulated checkout.",
+    "url": "https://dyvona-event-booking.vercel.app/",
+    "image": "/projects/event-booking.jpg"
   }
 ]
