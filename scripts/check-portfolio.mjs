@@ -35,3 +35,6 @@ const immersive=demos.filter(x=>x.featureOrder).sort((a,b)=>a.featureOrder-b.fea
 assert.deepEqual(immersive.map(x=>x.name),['Meridian Health Studio','Haven & Key','Night/Shift','Fieldnote Academy']);
 assert.deepEqual(immersive.map(x=>x.featureOrder),[1,2,3,4]);
 console.log('Portfolio curation passed: the four randomly selected 3D projects are in draw order.');
+
+assert.equal(immersive.filter(x=>x.inline3d===true).length,4);
+console.log('Opening-screen 3D metadata passed.');

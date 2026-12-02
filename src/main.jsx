@@ -24,9 +24,9 @@ function ProjectCard({ project:p }) {
       {imgSrc ? <img src={imgSrc} alt={p.name+' interface screenshot'} width="1440" height="900" loading="lazy" decoding="async" onError={()=> imgSrc===p.image?setFailed(true):setSourceFailed(true)}/> : <span className="project-placeholder"><Box size={42} strokeWidth={1.2}/><span>{p.name}</span></span>}
       <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={20}/></span>
     </a>
-    <div className="project-copy"><div className="project-meta"><span>{p.sector}</span><span className={p.featureOrder?'project-3d':''}>{p.featureOrder?'3D experience':p.demo?'Industry demo':'Studio product'}</span></div>
+    <div className="project-copy"><div className="project-meta"><span>{p.sector}</span><span className={p.featureOrder?'project-3d':''}>{p.inline3d?'3D on the opening screen':p.featureOrder?'3D experience':p.demo?'Industry demo':'Studio product'}</span></div>
     <h3>{p.name}</h3><p>{p.description}</p>
-    <div className="project-links"><a href={p.url} target="_blank" rel="noreferrer" className="project-link">{label}<ArrowUpRight size={15}/></a>{p.featureUrl&&<a href={p.featureUrl} target="_blank" rel="noreferrer" className="project-link feature-link" aria-label={p.featureLabel+': '+p.name}>{p.featureLabel}<ArrowUpRight size={15}/></a>}</div></div>
+    <div className="project-links"><a href={p.url} target="_blank" rel="noreferrer" className="project-link">{label}<ArrowUpRight size={15}/></a>{p.featureUrl&&!p.inline3d&&<a href={p.featureUrl} target="_blank" rel="noreferrer" className="project-link feature-link" aria-label={p.featureLabel+': '+p.name}>{p.featureLabel}<ArrowUpRight size={15}/></a>}</div></div>
   </article>;
 }
 function App(){
@@ -54,25 +54,24 @@ function App(){
   <main id="main">
    <section id="top" className="hero"><div className="container hero-grid">
     <div className="hero-copy"><span className="kicker"><i/> Independent web & software studio</span>
-      <h1>Software built <em>around your business.</em></h1>
-      <p>From the first page customers see to the tools your team uses every day. Dyvona designs and builds websites, web apps and MVPs.</p>
+      <h1>Websites and software <em>you can try.</em></h1>
+      <p>Dyvona is an independent studio for websites, web apps and MVPs. See how the work behaves before we talk about your project.</p>
       <div className="actions"><a className="button" href="#work">Explore the demos <ArrowDown size={17}/></a><a className="button outline" href="#contact">Tell us what you need <ArrowUpRight size={17}/></a></div>
     </div>
-    <div className="hero-stage" aria-hidden="true">
-      <svg className="rings" viewBox="0 0 530 440" fill="none"><circle cx="280" cy="210" r="150"/><circle cx="280" cy="210" r="188"/><circle cx="280" cy="210" r="224"/><path d="M0 211h530M280 0v440"/></svg>
-      <span className="stage-tag">DYVONA&nbsp; / &nbsp;DEMO LAB</span>
-      {showcase.map((p,i)=> <div key={p.name} className={'hero-shot shot-'+i}><div className="browser-bar"><i/><i/><i/><span>{p.name}</span></div><img src={p.image} alt="" width="1440" height="900" fetchPriority={i===0?'high':'auto'}/></div>)}
-      <span className="stage-note">BUILT TO BE TRIED <span>✦</span></span>
+    <div className="hero-stage" aria-label="Featured public demos">
+      <div className="stage-top"><span><i/> Live studio demos</span><span>{projects.length} to explore</span></div>
+      <a className="hero-shot" href={showcase[0].url} target="_blank" rel="noreferrer" aria-label={'Open '+showcase[0].name+' demo'}><div className="browser-bar"><span>{showcase[0].name}</span><ArrowUpRight size={15} aria-hidden="true"/></div><img src={showcase[0].image} alt="" width="1440" height="900" fetchPriority="high"/></a>
+      <div className="stage-foot"><p>Actual browser screenshot</p><a href={showcase[1].url} target="_blank" rel="noreferrer">{showcase[1].name} <ArrowUpRight size={13} aria-hidden="true"/></a></div>
     </div>
    </div></section>
    <section className="work" id="work"><div className="container">
-    <div className="section-head"><div><span className="kicker"><i/> Portfolio</span><h2>Try the work.</h2></div><p>Open an interactive industry demo or explore a product built by Dyvona. These are studio builds, not customer case studies.</p></div>
+    <div className="section-head"><div><span className="kicker"><i/> Portfolio</span><h2>Projects you can open</h2></div><p>Open an interactive industry demo or explore a product built by Dyvona. The four 3D demos open with a hands-on preview. These are studio builds, not customer case studies.</p></div>
     <div className="project-finder"><label htmlFor="project-search">Find a project</label><div className="project-search"><Search size={17} aria-hidden="true"/><input ref={searchInput} id="project-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by project or industry"/>{search&&<button type="button" onClick={clearSearch} aria-label="Clear project search"><X size={16}/></button>}</div></div>
     <div className="filter-row" aria-label="Filter projects">{filters.map(f=><button type="button" onClick={()=>setFilter(f)} aria-pressed={f===filter} key={f}>{f}</button>)}<span className="count" role="status">{visible.length} {visible.length===1?'project':'projects'}</span></div>
     {visible.length>0?<div className="projects">{visible.map(p=><ProjectCard project={p} key={p.name}/>)}</div>:<div className="project-empty"><strong>No matching projects</strong><p>Try another industry or project name.</p><button type="button" onClick={()=>{setFilter(filters[0]);clearSearch();}}>Reset project filters</button></div>}
    </div></section>
    <section className="services" id="services"><div className="container">
-    <div className="section-head"><div><span className="kicker"><i/> Services & pricing</span><h2>Choose a starting point.</h2></div><p>We agree on what to build, what it costs, and how you’ll know it’s ready before development starts.</p></div>
+    <div className="section-head"><div><span className="kicker"><i/> Services & pricing</span><h2>Choose a starting point.</h2></div><p>Compare scope and starting prices. We confirm the work and quote before building.</p></div>
     <div className="pricing-toolbar"><p>Starting prices by scope</p><div><label htmlFor="pricing-currency">Display currency</label><select id="pricing-currency" value={currency} onChange={e=>selectCurrency(e.target.value)}>{Object.entries(currencyOptions).map(([code,name])=><option key={code} value={code}>{code} · {name}</option>)}</select></div></div>
     <p className="pricing-status" role="status">{currency==='INR'?'Prices shown in Indian rupees (INR).':`Showing approximate prices in ${currency}.`}</p>
     <div className="service-grid">{pricing.map((s,index)=>{const Icon=serviceIcons[index];return <article className="service" key={s.name}><Icon size={28}/><h3>{s.name}</h3><p>{s.text}</p><dl className="tier-list">{s.levels.map(([label,base,scope])=><div key={label}><dt>{label} <strong className="tier-price">{currency==='INR'?'From':'Approx.'} {priceLabel(base,currency)}</strong></dt><dd>{scope}</dd></div>)}</dl><a href={'mailto:somil@dyvona.in?subject='+encodeURIComponent('Dyvona enquiry: '+s.name)+'&body='+encodeURIComponent('Preferred quote currency: '+currency+'\nProject details: ')}>Ask for a quote <ArrowRight size={17}/></a></article>;})}</div>

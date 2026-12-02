@@ -14,7 +14,8 @@
     "image": "/projects/real-estate.jpg",
     "featureOrder": 2,
     "featureUrl": "https://dyvona-haven-key.vercel.app/?preview=floor#property=willow-ridge",
-    "featureLabel": "Open the 3D floor plan"
+    "featureLabel": "Open the 3D floor plan",
+    "inline3d": true
   },
   {
     "name": "Saffron & Ember",
@@ -31,7 +32,8 @@
     "image": "/projects/healthcare.jpg",
     "featureOrder": 1,
     "featureUrl": "https://dyvona-meridian-health.vercel.app/#wayfinding",
-    "featureLabel": "Open the 3D clinic map"
+    "featureLabel": "Open the 3D clinic map",
+    "inline3d": true
   },
   {
     "name": "Relay CRM",
@@ -48,7 +50,8 @@
     "image": "/projects/lms.jpg",
     "featureOrder": 4,
     "featureUrl": "https://dyvona-lms-demo.vercel.app/#lab",
-    "featureLabel": "Open the 3D learning lab"
+    "featureLabel": "Open the 3D learning lab",
+    "inline3d": true
   },
   {
     "name": "FORMA Living",
@@ -65,6 +68,7 @@
     "image": "/projects/event-booking.jpg",
     "featureOrder": 3,
     "featureUrl": "https://dyvona-event-booking.vercel.app/?event=open-frame&view=venue",
-    "featureLabel": "Open the 3D venue"
+    "featureLabel": "Open the 3D venue",
+    "inline3d": true
   }
 ]

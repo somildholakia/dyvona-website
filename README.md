@@ -50,7 +50,7 @@ Deploy to Vercel with build command `npm run build` and output directory `dist`.
 
 ## Verification
 
-See [portfolio release evidence](docs/portfolio-release.md), [the phone usability release](docs/mobile-release.md), [the content refresh](docs/content-refresh.md), and [the twelve-pass and 3D release](docs/refinement-and-3d.md).
+See [portfolio release evidence](docs/portfolio-release.md), [the phone usability release](docs/mobile-release.md), [the content refresh](docs/content-refresh.md), [the twelve-pass and 3D release](docs/refinement-and-3d.md), [the design playbook](docs/design-playbook.md), and [the visual release](docs/design-release.md).
 
 ## SEO
 
