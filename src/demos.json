@@ -9,49 +9,49 @@
   {
     "name": "Haven & Key",
     "sector": "Real estate",
-    "description": "A buyer’s property shortlist in one place. Filter by budget or bedrooms, compare homes, estimate payments, save a search and plan a sample viewing.",
+    "description": "A property shortlist for comparing homes, estimating payments and planning viewings. Add private notes, share a comparison and export a sample viewing to your calendar.",
     "url": "https://dyvona-haven-key.vercel.app/",
     "image": "/projects/real-estate.jpg"
   },
   {
     "name": "Saffron & Ember",
     "sector": "Restaurant",
-    "description": "A restaurant website that helps diners plan the visit. Search the menu, narrow dishes by preferences, estimate a set menu and manage a sample reservation.",
+    "description": "A restaurant site for planning a visit. Search the menu, share an individual dish, estimate portions for your table and manage a sample reservation.",
     "url": "https://dyvona-restaurant-demo.vercel.app/",
     "image": "/projects/restaurant.jpg"
   },
   {
     "name": "Meridian Health Studio",
     "sector": "Healthcare",
-    "description": "A fictional clinic visit planner. Explore service guides, compare clinicians, find a sample appointment and download a calendar reminder without sharing patient information.",
+    "description": "A fictional clinic visit planner. Compare clinicians, check a sample weekly schedule and use a visit pass to review or adjust a slot without sharing health information.",
     "url": "https://dyvona-meridian-health.vercel.app/",
     "image": "/projects/healthcare.jpg"
   },
   {
     "name": "Relay CRM",
     "sector": "CRM software",
-    "description": "A sales workspace for teams managing deals and follow-ups. Organise the pipeline, save filtered views, assign work, manage tasks and review a forecast.",
+    "description": "A sales workspace for keeping deals and follow-ups visible. Switch stages from your phone, manage tasks, review a forecast, and export filtered deals as CSV.",
     "url": "https://dyvona-northline-crm.vercel.app/",
     "image": "/projects/crm.jpg"
   },
   {
     "name": "Fieldnote Academy",
     "sector": "Education LMS",
-    "description": "A self-paced course workspace. Save and enrol in courses, pin or annotate lessons, take quizzes, plan study time and track weekly progress.",
+    "description": "A self-paced course workspace with lesson search, pinned notes, exercise tracking and study-guide downloads. Resume the right lesson and keep track of weekly goals.",
     "url": "https://dyvona-lms-demo.vercel.app/",
     "image": "/projects/lms.jpg"
   },
   {
     "name": "FORMA Living",
     "sector": "Ecommerce",
-    "description": "A homewares store with a full shopping preview. Compare products, save or restore a bag, see pickup and delivery estimates, then download a sample receipt.",
+    "description": "A homewares storefront with product comparison, curated room bundles and a saved shopping bag. Try pickup, delivery or reordering without placing a real order.",
     "url": "https://dyvona-commerce-demo.vercel.app/",
     "image": "/projects/ecommerce.jpg"
   },
   {
     "name": "Night/Shift",
     "sector": "Event & ticket booking",
-    "description": "A ticketing site for discovering local events. Filter and shortlist shows, pick a ticket tier, then save or download a sample ticket after simulated checkout.",
+    "description": "An event discovery and ticketing demo. Filter for step-free venues, add a shortlist to your calendar, resume a draft checkout and download sample tickets.",
     "url": "https://dyvona-event-booking.vercel.app/",
     "image": "/projects/event-booking.jpg"
   }

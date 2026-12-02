@@ -9,8 +9,8 @@ const mail = 'mailto:somil@dyvona.in?subject=New%20Dyvona%20project';
 const filters = ['All work', 'Industry demos', 'Studio products'];
 const products = [
   {name:'CodeMeet', sector:'Collaboration software', description:'A browser workspace for remote pair programming. Join a room to talk, share your screen, write code together, and keep the discussion in one place.', url:'https://codemeet.dyvona.in/', image:'/projects/codemeet.jpg'},
-  {name:'WanderSite', sector:'Travel discovery', description:'A stay-discovery site for travellers. Filter and sort properties, open listing details, and shortlist options before planning a trip.', url:'https://practice-project-p5ge.onrender.com/listings', image:'/projects/wandersite.jpg'},
-  {name:'Mahnwa Flow', sector:'Creative software', description:'A production workspace for illustrated stories. Shape chapters, lay out panels, preview JSON-rendered artwork, and prepare scenes for animated video.', url:'https://mahnwa-flow.onrender.com/', image:'/projects/manhwa-flow.jpg'}
+  {name:'WanderSite', sector:'Travel discovery', description:'A stay-discovery site for travellers. Filter editorial and host listings, pin useful searches on your device, and share a shortlist-friendly search link.', url:'https://practice-project-p5ge.onrender.com/listings', image:'/projects/wandersite.jpg'},
+  {name:'Mahnwa Flow', sector:'Creative software', description:'A production workspace for illustrated stories. Track unfinished pages, edit scenes and layers, preview rendered panels and prepare artwork for animated video.', url:'https://mahnwa-flow.onrender.com/', image:'/projects/manhwa-flow.jpg'}
 ];
 const serviceIcons=[Globe2,Layers3,Braces];
 

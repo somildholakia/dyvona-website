@@ -48,6 +48,10 @@ Deploy to Vercel with build command `npm run build` and output directory `dist`.
 
 `src/pricing.mjs` is the source for INR starting estimates and the dated ECB conversion snapshot. Each of the three services has Essential, Expanded, and Advanced options. Conversion is for comparison only and does not replace a written quote.
 
+## Verification
+
+See [portfolio release evidence](docs/portfolio-release.md) and the [phone usability release](docs/mobile-release.md).
+
 ## SEO
 
 The site includes page metadata, a canonical URL, robots.txt, sitemap.xml, and structured organization data. Keep metadata aligned with current software-development services and verify it whenever the positioning changes.
