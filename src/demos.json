@@ -2,57 +2,69 @@
   {
     "name": "Northline",
     "sector": "Corporate website",
-    "description": "An operations consultancy site built around the buyer’s decision. Explore sector case studies, compare plans and milestones, then save or export a scoped brief.",
+    "description": "A light editorial consultancy site with nine fictional case studies. Compare engagements, plan milestones, and export a brief with decision gates and evidence.",
     "url": "https://dyvona-corporate-demo.vercel.app/",
     "image": "/projects/corporate.jpg"
   },
   {
     "name": "Haven & Key",
     "sector": "Real estate",
-    "description": "A property shortlist for comparing homes, estimating payments and planning viewings. Add private notes, share a comparison and export a sample viewing to your calendar.",
+    "description": "A property shortlist with 12 fictional homes. Compare listings, plan a sample viewing and rotate an illustrative 3D floor plan for Willow Ridge.",
     "url": "https://dyvona-haven-key.vercel.app/",
-    "image": "/projects/real-estate.jpg"
+    "image": "/projects/real-estate.jpg",
+    "featureOrder": 2,
+    "featureUrl": "https://dyvona-haven-key.vercel.app/?preview=floor#property=willow-ridge",
+    "featureLabel": "Open the 3D floor plan"
   },
   {
     "name": "Saffron & Ember",
     "sector": "Restaurant",
-    "description": "A restaurant site for planning a visit. Search the menu, share an individual dish, estimate portions for your table and manage a sample reservation.",
+    "description": "A restaurant demo with a 16-dish menu, pairing notes and a kitchen notebook. Compare portions for your table, then try a sample reservation.",
     "url": "https://dyvona-restaurant-demo.vercel.app/",
     "image": "/projects/restaurant.jpg"
   },
   {
     "name": "Meridian Health Studio",
     "sector": "Healthcare",
-    "description": "A fictional clinic visit planner. Compare clinicians, check a sample weekly schedule and use a visit pass to review or adjust a slot without sharing health information.",
+    "description": "A fictional clinic planner with six team profiles and sample schedules. Compare visit options or explore a 3D wayfinding model with step-by-step directions.",
     "url": "https://dyvona-meridian-health.vercel.app/",
-    "image": "/projects/healthcare.jpg"
+    "image": "/projects/healthcare.jpg",
+    "featureOrder": 1,
+    "featureUrl": "https://dyvona-meridian-health.vercel.app/#wayfinding",
+    "featureLabel": "Open the 3D clinic map"
   },
   {
     "name": "Relay CRM",
     "sector": "CRM software",
-    "description": "A sales workspace for keeping deals and follow-ups visible. Switch stages from your phone, manage tasks, review a forecast, and export filtered deals as CSV.",
+    "description": "A sales workspace seeded with 20 fictional deals. Manage a filtered pipeline, undo bulk moves, and export results, with protections for unsaved drafts.",
     "url": "https://dyvona-northline-crm.vercel.app/",
     "image": "/projects/crm.jpg"
   },
   {
     "name": "Fieldnote Academy",
     "sector": "Education LMS",
-    "description": "A self-paced course workspace with lesson search, pinned notes, exercise tracking and study-guide downloads. Resume the right lesson and keep track of weekly goals.",
+    "description": "An eight-course learning workspace with lesson search, progress and personal notes. The 3D accessibility lab helps you explore how an interface is built.",
     "url": "https://dyvona-lms-demo.vercel.app/",
-    "image": "/projects/lms.jpg"
+    "image": "/projects/lms.jpg",
+    "featureOrder": 4,
+    "featureUrl": "https://dyvona-lms-demo.vercel.app/#lab",
+    "featureLabel": "Open the 3D learning lab"
   },
   {
     "name": "FORMA Living",
     "sector": "Ecommerce",
-    "description": "A homewares storefront with product comparison, curated room bundles and a saved shopping bag. Try pickup, delivery or reordering without placing a real order.",
+    "description": "A homewares store with 16 illustrated products. Compare specs, plan a room bundle, then try saved bags, pickup, delivery and simulated reordering.",
     "url": "https://dyvona-commerce-demo.vercel.app/",
     "image": "/projects/ecommerce.jpg"
   },
   {
     "name": "Night/Shift",
     "sector": "Event & ticket booking",
-    "description": "An event discovery and ticketing demo. Filter for step-free venues, add a shortlist to your calendar, resume a draft checkout and download sample tickets.",
+    "description": "A browse-first guide to 14 fictional city events. Explore an illustrative 3D venue, shortlist step-free listings, and try a demo ticket checkout.",
     "url": "https://dyvona-event-booking.vercel.app/",
-    "image": "/projects/event-booking.jpg"
+    "image": "/projects/event-booking.jpg",
+    "featureOrder": 3,
+    "featureUrl": "https://dyvona-event-booking.vercel.app/?event=open-frame&view=venue",
+    "featureLabel": "Open the 3D venue"
   }
 ]

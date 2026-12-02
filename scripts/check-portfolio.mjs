@@ -30,3 +30,8 @@ assert.equal(priceLabel(9999,'not-currency'),'₹9,999');
 assert.equal(fx.date,'2026-12-01');
 assert.deepEqual(Object.keys(currencyOptions),Object.keys(fx.rates));
 console.log('Pricing check passed: original INR starts, nine tiers and seven display currencies.');
+
+const immersive=demos.filter(x=>x.featureOrder).sort((a,b)=>a.featureOrder-b.featureOrder);
+assert.deepEqual(immersive.map(x=>x.name),['Meridian Health Studio','Haven & Key','Night/Shift','Fieldnote Academy']);
+assert.deepEqual(immersive.map(x=>x.featureOrder),[1,2,3,4]);
+console.log('Portfolio curation passed: the four randomly selected 3D projects are in draw order.');

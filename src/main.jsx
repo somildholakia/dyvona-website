@@ -6,7 +6,7 @@ import demos from './demos.json';
 import './style.css';
 
 const mail = 'mailto:somil@dyvona.in?subject=New%20Dyvona%20project';
-const filters = ['All work', 'Industry demos', 'Studio products'];
+const filters = ['All work', '3D experiences', 'Industry demos', 'Studio products'];
 const products = [
   {name:'CodeMeet', sector:'Collaboration software', description:'A browser workspace for remote pair programming. Join a room to talk, share your screen, write code together, and keep the discussion in one place.', url:'https://codemeet.dyvona.in/', image:'/projects/codemeet.jpg'},
   {name:'WanderSite', sector:'Travel discovery', description:'A stay-discovery site for travellers. Filter editorial and host listings, pin useful searches on your device, and share a shortlist-friendly search link.', url:'https://practice-project-p5ge.onrender.com/listings', image:'/projects/wandersite.jpg'},
@@ -24,9 +24,9 @@ function ProjectCard({ project:p }) {
       {imgSrc ? <img src={imgSrc} alt={p.name+' interface screenshot'} width="1440" height="900" loading="lazy" decoding="async" onError={()=> imgSrc===p.image?setFailed(true):setSourceFailed(true)}/> : <span className="project-placeholder"><Box size={42} strokeWidth={1.2}/><span>{p.name}</span></span>}
       <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={20}/></span>
     </a>
-    <div className="project-copy"><div className="project-meta"><span>{p.sector}</span><span>{p.demo?'Industry demo':'Studio product'}</span></div>
+    <div className="project-copy"><div className="project-meta"><span>{p.sector}</span><span className={p.featureOrder?'project-3d':''}>{p.featureOrder?'3D experience':p.demo?'Industry demo':'Studio product'}</span></div>
     <h3>{p.name}</h3><p>{p.description}</p>
-    <a href={p.url} target="_blank" rel="noreferrer" className="project-link">{label}<ArrowUpRight size={15}/></a></div>
+    <div className="project-links"><a href={p.url} target="_blank" rel="noreferrer" className="project-link">{label}<ArrowUpRight size={15}/></a>{p.featureUrl&&<a href={p.featureUrl} target="_blank" rel="noreferrer" className="project-link feature-link" aria-label={p.featureLabel+': '+p.name}>{p.featureLabel}<ArrowUpRight size={15}/></a>}</div></div>
   </article>;
 }
 function App(){
@@ -37,9 +37,11 @@ function App(){
  const [filter,setFilter] = useState(filters[0]);
  const [currency,setCurrency] = useState(savedCurrency);
  const selectCurrency = (code) => {setCurrency(code);try{localStorage.setItem('dyvona.pricing.currency',code);}catch{/* optional preference */}};
- const projects = [products[0], ...demos.map(x=>({...x,demo:true})), ...products.slice(1)];
+ const industry = demos.map(x=>({...x,demo:true}));
+ const appearFirst = industry.filter(x=>x.featureOrder).sort((a,b)=>a.featureOrder-b.featureOrder);
+ const projects = [products[0], ...appearFirst, ...industry.filter(x=>!x.featureOrder), ...products.slice(1)];
  const terms=search.trim().toLowerCase().split(/\s+/).filter(Boolean);
- const visible = projects.filter(x=>{const group=filter===filters[0] || (filter===filters[1] ? x.demo : !x.demo);const record=(x.name+' '+x.sector+' '+x.description).toLowerCase();return group&&terms.every(term=>record.includes(term));});
+ const visible = projects.filter(x=>{const group=filter==='All work'||filter==='3D experiences'&&Boolean(x.featureOrder)||filter==='Industry demos'&&x.demo||filter==='Studio products'&&!x.demo;const record=(x.name+' '+x.sector+' '+x.description+(x.featureOrder?' 3D interactive':'')).toLowerCase();return group&&terms.every(term=>record.includes(term));});
  const clearSearch=()=>{setSearch('');searchInput.current?.focus();};
  const showcase=[products[0],demos.find(x=>x.sector==='Real estate') ?? products[1]];
  return <>
