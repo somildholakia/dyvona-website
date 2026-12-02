@@ -45,20 +45,22 @@ const services = [
 const projects = [
   {
     n: '01',
-    title: 'Orbital PDF Studio',
-    type: 'BROWSER-BASED TOOL',
-    text: 'A local-first PDF workspace for reading, annotating, organizing pages, and exporting documents in the browser.',
-    href: 'https://orbital-pdf-studio.vercel.app/',
-    link: 'Explore PDF Studio',
+    title: 'WanderSite',
+    type: 'TRAVEL DISCOVERY PLATFORM',
+    text: 'Discover stays around the world, explore destinations on a map, save hotels, and plan shared travel itineraries.',
+    href: 'https://practice-project-p5ge.onrender.com/listings',
+    image: '/projects/wandersite.jpg',
+    link: 'Explore WanderSite',
     tone: 'peach'
   },
   {
     n: '02',
-    title: 'Orbital Document Studio',
-    type: 'DOCUMENT EDITOR',
-    text: 'A browser-based writing workspace with rich-text editing, document imports, local autosave, and export options.',
-    href: 'https://orbital-document-studio.vercel.app/',
-    link: 'Explore Document Studio',
+    title: 'Manhwa Flow',
+    type: 'CREATIVE PRODUCTION STUDIO',
+    text: 'A browser-based workspace for creating manhwa stories, arranging illustrated panels, editing timelines, and producing animated videos.',
+    href: 'https://mahnwa-flow.onrender.com/',
+    image: '/projects/manhwa-flow.jpg',
+    link: 'Explore Manhwa Flow',
     tone: 'lilac'
   },
   {
@@ -67,10 +69,24 @@ const projects = [
     type: 'COLLABORATIVE WEB APP',
     text: 'A shared workspace bringing video meetings, screen sharing, live code collaboration, and chat together.',
     href: 'https://codemeet.dyvona.in/',
+    image: '/projects/codemeet.jpg',
     link: 'Explore CodeMeet',
     tone: 'lime'
   }
 ];
+
+function ProjectPreview({ project }) {
+  const [unavailable, setUnavailable] = React.useState(false);
+  return (
+    <a className="work-preview" href={project.href} target="_blank" rel="noreferrer" aria-label={'Open ' + project.title}>
+      {unavailable ? (
+        <span className="work-preview-fallback">Open live project <ArrowUpRight size={16} /></span>
+      ) : (
+        <img src={project.image} alt={'Screenshot of the ' + project.title + ' website'} width="1440" height="900" loading="lazy" decoding="async" onError={() => setUnavailable(true)} />
+      )}
+    </a>
+  );
+}
 
 function App() {
   const [menu, setMenu] = React.useState(false);
@@ -164,13 +180,13 @@ function App() {
           <div className="eyebrow">03 / SELECTED BUILDS</div>
           <div className="work-heading">
             <h2>Real projects.<br /><span className="serif">Working software.</span></h2>
-            <p>A look at products and applications built across document workflows and collaborative development.</p>
+            <p>A look at products and applications built across travel discovery, creative production, and collaborative development.</p>
           </div>
           <div className="work-grid">
             {projects.map((project) => (
               <article className={'work-card ' + project.tone} key={project.n}>
                 <div className="work-card-top"><span>{project.n} / {project.type}</span><Code2 size={20} /></div>
-                <div className="work-mark"><Layers3 size={38} strokeWidth={1.2} /><span className="work-mark-dot">✳</span></div>
+                <ProjectPreview project={project} />
                 <h3>{project.title}</h3>
                 <p>{project.text}</p>
                 <a href={project.href} target="_blank" rel="noreferrer" className="work-link">{project.link}<ArrowUpRight size={17} /></a>
