@@ -1,0 +1,73 @@
+name: Capture portfolio project screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/project-screenshots.yml']
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-screenshots
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Capture the public project interfaces
+        shell: bash
+        run: |
+          mkdir -p public/projects
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const sites = [
+            ['wandersite', 'https://practice-project-p5ge.onrender.com/listings', /wander\s*site/i],
+            ['manhwa-flow', 'https://mahnwa-flow.onrender.com/', /ma[hn]+wa|manhwa|storyboard/i],
+            ['codemeet', 'https://codemeet.dyvona.in/', /code\s*meet/i]
+          ];
+          const browser = await chromium.launch({ headless: true });
+          let failed = false;
+          try {
+            for (const [slug, url, expected] of sites) {
+              const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+              try {
+                let ready = false;
+                for (let attempt = 0; attempt < 4; attempt++) {
+                  try {
+                    const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
+                    await page.waitForTimeout(4500);
+                    const body = await page.locator('body').innerText();
+                    const title = await page.title();
+                    ready = !!response?.ok() && expected.test(title + ' ' + body) && body.trim().length > 80 && !/^(application loading|service unavailable|bad gateway|waking up)/i.test(body.trim());
+                    if (ready) break;
+                  } catch (error) { console.log(slug, String(error)); }
+                  await page.waitForTimeout(8000);
+                }
+                if (!ready) throw new Error('Expected public interface not loaded');
+                await page.evaluate(async () => { await document.fonts.ready; });
+                await page.screenshot({ path: 'public/projects/' + slug + '.jpg', type: 'jpeg', quality: 86, animations: 'disabled' });
+                console.log('Captured', slug, page.url());
+              } catch (error) { failed = true; console.error(slug, String(error)); }
+              finally { await page.close(); }
+            }
+          } finally { await browser.close(); }
+          if (failed) process.exitCode = 1;
+          JS
+      - name: Commit successfully captured screenshots
+        if: always()
+        run: |
+          git add public/projects/*.jpg 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add authentic live project screenshots'
+          git pull --rebase origin main
+          git push origin HEAD:main
