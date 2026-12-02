@@ -17,6 +17,8 @@ The industry demos are independent, fictional examples of Dyvona’s work. They 
 
 The initial industry builds were refined for design, workflows, accessibility/mobile, reliability/performance, and release verification. The expanded demos and Night/Shift each have ten feature additions and ten evidence-backed refinement or verification passes documented in source. Project checkpoints and the individual repositories document the implementation. Public links are maintained in the portfolio catalog.
 
+Northline’s latest [editorial redesign](https://github.com/somildholakia/corporate-demo/commit/5a6342127846ab46c1b1c6ed0662d469b9c1bc77) adds plan comparison and milestone briefs and is verified at 320px and 390px touch widths.
+
 ## Existing studio projects
 
 - [CodeMeet](https://github.com/somildholakia/CodeMeet/commit/a3122021c07e0e7a133e0097a0d8738ef1d0db54): earlier invite preservation and no-device room-join fixes; excluded from the ten-feature expansion. Public invite navigation was checked; real-device multi-user A/V was not verified.

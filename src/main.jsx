@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowRight, ArrowUpRight, Box, Braces, Globe2, Layers3, Menu, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Box, Braces, Globe2, Layers3, Menu, Search, X } from 'lucide-react';
 import { currencyOptions, fx, priceLabel, pricing, savedCurrency } from './pricing.mjs';
 import demos from './demos.json';
 import './style.css';
@@ -31,17 +31,22 @@ function ProjectCard({ project:p }) {
 }
 function App(){
  const [menu,setMenu] = useState(false);
+ const menuButton=useRef(null);
+ const searchInput=useRef(null);
+ const [search,setSearch]=useState('');
  const [filter,setFilter] = useState(filters[0]);
  const [currency,setCurrency] = useState(savedCurrency);
  const selectCurrency = (code) => {setCurrency(code);try{localStorage.setItem('dyvona.pricing.currency',code);}catch{/* optional preference */}};
  const projects = [products[0], ...demos.map(x=>({...x,demo:true})), ...products.slice(1)];
- const visible = projects.filter(x=>filter===filters[0] || (filter===filters[1] ? x.demo : !x.demo));
+ const terms=search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const visible = projects.filter(x=>{const group=filter===filters[0] || (filter===filters[1] ? x.demo : !x.demo);const record=(x.name+' '+x.sector+' '+x.description).toLowerCase();return group&&terms.every(term=>record.includes(term));});
+ const clearSearch=()=>{setSearch('');searchInput.current?.focus();};
  const showcase=[products[0],demos.find(x=>x.sector==='Real estate') ?? products[1]];
  return <>
   <a className="skip" href="#main">Skip to content</a>
-  <header className="header"><div className="container header-row">
+  <header className="header" onKeyDown={event=>{if(event.key==='Escape'&&menu){setMenu(false);menuButton.current?.focus();}}}><div className="container header-row">
    <a className="brand" href="#top" aria-label="Dyvona home"><img src="/favicon.svg" width="32" height="32" alt=""/>dyvona<span>.</span></a>
-   <button className="menu" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} aria-controls="nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
+   <button className="menu" ref={menuButton} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} aria-controls="nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
    <nav id="nav" aria-label="Main navigation" className={menu?'open':''}><a onClick={()=>setMenu(false)} href="#work">Work</a><a onClick={()=>setMenu(false)} href="#services">Services</a><a onClick={()=>setMenu(false)} href="#process">Process</a><a onClick={()=>setMenu(false)} className="button small" href="#contact">Start a project <ArrowUpRight size={16}/></a></nav>
   </div></header>
   <main id="main">
@@ -60,8 +65,9 @@ function App(){
    </div></section>
    <section className="work" id="work"><div className="container">
     <div className="section-head"><div><span className="kicker"><i/> Portfolio</span><h2>Try the work.</h2></div><p>Open an interactive industry demo or explore a product built by Dyvona. These are studio builds, not customer case studies.</p></div>
+    <div className="project-finder"><label htmlFor="project-search">Find a project</label><div className="project-search"><Search size={17} aria-hidden="true"/><input ref={searchInput} id="project-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by project or industry"/>{search&&<button type="button" onClick={clearSearch} aria-label="Clear project search"><X size={16}/></button>}</div></div>
     <div className="filter-row" aria-label="Filter projects">{filters.map(f=><button type="button" onClick={()=>setFilter(f)} aria-pressed={f===filter} key={f}>{f}</button>)}<span className="count" role="status">{visible.length} {visible.length===1?'project':'projects'}</span></div>
-    <div className="projects">{visible.map(p=><ProjectCard project={p} key={p.name}/>)}</div>
+    {visible.length>0?<div className="projects">{visible.map(p=><ProjectCard project={p} key={p.name}/>)}</div>:<div className="project-empty"><strong>No matching projects</strong><p>Try another industry or project name.</p><button type="button" onClick={()=>{setFilter(filters[0]);clearSearch();}}>Reset project filters</button></div>}
    </div></section>
    <section className="services" id="services"><div className="container">
     <div className="section-head"><div><span className="kicker"><i/> Services & pricing</span><h2>Choose a starting point.</h2></div><p>We agree on what to build, what it costs, and how you’ll know it’s ready before development starts.</p></div>
